@@ -107,6 +107,8 @@ As for any analysis, the following checks must be performed in order to ensure c
 # What results can you expect?
 
 Dataflow analysis will be enabled correctly for .NET applications using MSMQ client to read message from a queue.    
+As a consequence, you may get flaws found in the log, and violations displayed in the Dashboard, as follow:     
+![Sample violation with MSMQ message reading as input](https://github.com/CAST-Extend/com.castsoftware.uc.msmq.blackboxes/blob/master/ED_sample_violation.png?raw=true) 
 
 <a name="rules"></a>
 ## List of quality rules
