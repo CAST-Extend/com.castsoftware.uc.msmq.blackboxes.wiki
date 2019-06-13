@@ -24,11 +24,11 @@ This extension provides a blackbox file defining additional `input methods` for 
 
 <a name="situation"></a>
 # In what situation should you install this extension?
-When your .NET application uses MSQM to acquire data (receives messages), and you want to enable User input check Data flow analyzer with accurate results regardint this input layer.    
+When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results regarding this input layer.    
 
 How can one notice such a configuration is required ?
-When the architecture review releaved that the application acquire data from an MSMQ queue.    
-When some MSMQ methods are listed in the SecurityAnalyzer.log after the message :    
+When the architecture review revealed that the application acquire data from an MSMQ queue.    
+When some System.Messaging methods are listed in the SecurityAnalyzer.log after the message :    
 **`2019-06-12 23:05:34,945 INFO  SecurityAnalyzer.BlackboxDynamic BlackboxInputsAndTargets Method without neither implementation nor definition:`**      
 [System.Messaging]System.Messaging.MessageQueue.+ctor([mscorlib]System.String)     
 [System.Messaging]System.Messaging.MessageQueue.Receive()     
@@ -99,9 +99,16 @@ As for any analysis, the following checks must be performed in order to ensure c
 ...    
 
 
-2) Check that the search **Process flaw 18 of 20 : Hard-coded Credentials** has couple of entrypoints (the number of calls to DBCP lib target methods (setUser, setPassword, getConnection). This is the number of flaw searches.     
-**`Tested= 0 entrypoints, Found= 0 flaws`**     would be the sign that either the application does not use any DBCP lib directly, or that the blackbox did not apply correctly.
-
+2) Check that the method XXX is listed in the source methods     :
+2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.TaintedInputAnalyzer .ctor Start search of flaw sources
+2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.Utils FindInputs Start search of flaw sources
+2019-06-13 00:44:14,115 INFO  CastIL.EntryPointFinder FindInputs Starting search of inputs for [cast#lib]Network.read()
+2019-06-13 00:44:14,357 INFO  CastIL.EntryPointFinder FindInputs Inputs: 
+ [cast#lib]Network.read() (373)
+... (approx. 350 predefined methods listed)
+ [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods
+ **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)            -- custom definition for Receive() is called once.**
+...
 
 <a name="expect"></a>
 # What results can you expect?
