@@ -101,14 +101,14 @@ As for any analysis, the following checks must be performed in order to ensure c
 
 2) Check that the method XXX is listed in the source methods     :
 2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.TaintedInputAnalyzer .ctor Start search of flaw sources
-2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.Utils FindInputs Start search of flaw sources
-2019-06-13 00:44:14,115 INFO  CastIL.EntryPointFinder FindInputs Starting search of inputs for [cast#lib]Network.read()
-2019-06-13 00:44:14,357 INFO  CastIL.EntryPointFinder FindInputs Inputs: 
- [cast#lib]Network.read() (373)
-... (approx. 350 predefined methods listed)
- [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods
- **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)            -- custom definition for Receive() is called once.**
-...
+2019-06-13 00:44:14,113 INFO  SecurityAnalyzer.Utils FindInputs Start search of flaw sources    
+2019-06-13 00:44:14,115 INFO  CastIL.EntryPointFinder FindInputs Starting search of inputs for [cast#lib]Network.read()    
+2019-06-13 00:44:14,357 INFO  CastIL.EntryPointFinder FindInputs Inputs:     
+ [cast#lib]Network.read() (373)    
+... (approx. 350 predefined methods listed)    
+ [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods    
+ **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)            -- custom definition for Receive() is called once.**    
+...    
 
 <a name="expect"></a>
 # What results can you expect?
