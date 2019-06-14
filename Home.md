@@ -93,11 +93,9 @@ As for any analysis, the following checks must be performed in order to ensure c
 **SecurityAnalyzer.log**     
 1) Check that the custom blackbox named **`MessageQueue.dll_2.1.0`** (version will vary) has been loaded correctly as follow:              
 
-2019-06-13 00:44:13,500 INFO  CastIL.Application AddBlackbox Adding blackbox  
- 
- C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.msmq.blackboxes\configuration\blackboxes\NET_MSMQ.MessageQueue.blackbox.xml
-2019-06-13 00:44:13,505 INFO  CastIL.Blackboxes.BlackBoxHelper **Validate Validating MessageQueue.dll_2.1.0**
-2019-06-13 00:44:13,674 WARN  CastIL.Blackboxes.BlackboxTranslator InstallMethod A method overrides that existing method: [cast#lib]Network.read()
+2019-06-13 00:44:13,500 INFO  CastIL.Application AddBlackbox Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.msmq.blackboxes\configuration\blackboxes\NET_MSMQ.MessageQueue.blackbox.xml     
+2019-06-13 00:44:13,505 INFO  CastIL.Blackboxes.BlackBoxHelper **Validate Validating MessageQueue.dll_2.1.0**     
+2019-06-13 00:44:13,674 WARN  CastIL.Blackboxes.BlackboxTranslator InstallMethod A method overrides that existing method: [cast#lib]Network.read()     
 ...    
 
 
