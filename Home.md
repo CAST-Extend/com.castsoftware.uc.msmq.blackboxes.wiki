@@ -23,12 +23,12 @@ The extension is published under GNU LGPL v3 open source license
 This extension provides a blackbox file defining additional `input methods` for MSMQ, which is not covered by the standard configuration.
 
 <a name="situation"></a>
-# In what situation should you install this extension?
-When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results regarding this input layer.    
+# In what situation should you install this extension?    
+* When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results regarding this input layer.    
 
-How can one notice such a configuration is required ?
-When the architecture review revealed that the application acquire data from an MSMQ queue.    
-When some System.Messaging methods are listed in the SecurityAnalyzer.log after the message :    
+How can one notice such a configuration is required ?     
+* When the architecture review revealed that the application acquire data from an MSMQ queue.    
+* When some System.Messaging methods are listed in the SecurityAnalyzer.log after the message :    
 **`2019-06-12 23:05:34,945 INFO  SecurityAnalyzer.BlackboxDynamic BlackboxInputsAndTargets Method without neither implementation nor definition:`**      
 [System.Messaging]System.Messaging.MessageQueue.+ctor([mscorlib]System.String)     
 [System.Messaging]System.Messaging.MessageQueue.Receive()     
