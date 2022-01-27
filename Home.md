@@ -20,11 +20,11 @@ The extension is published under GNU LGPL v3 open source license
 
 <a name="introduction"></a>
 # Introduction 
-This extension provides a blackbox file defining additional `input methods` for MSMQ, which is not covered by the standard configuration.
+This extension provides a blackbox file defining additional `input methods` for MSMQ, which is not yet covered by the standard configuration.
 
 <a name="situation"></a>
 # In what situation should you install this extension?    
-* When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results regarding this input layer.    
+* When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results, especially considering data comming from MSMQ queues as tainted input.       
 
 How can one notice such a configuration is required ?     
 * When the architecture review revealed that the application acquire data from an MSMQ queue.    
@@ -55,14 +55,14 @@ and more to come as soon as reported by observation in the field and systematic 
 <a name="AIPcompatibility"></a>
 # CAST AIP versions compatibility
 
-This extension is compatible with **all AIP versions from 8.3.3** and above, and will be also in future versions.
+This extension is compatible with **all AIP versions from 8.3.25** and above, and will be also in future versions.
 
 <a name="SupportedDBMS"></a>
 # Supported DBMS servers
 
 This extension is compatible with the following DBMS servers (hosting the Analysis Service):
 
-| CAST AIP release       | CSS2 and CSS3 | Oracle | Microsoft |
+| CAST AIP release       | CSS3 and CSS4 | Oracle | Microsoft |
 | -----------------------|:----:|:------:|:--------: |
 | All supported releases |   ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)  |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)   |    ![Supported](https://github.com/CAST-Extend/resourceALT/blob/master/check.png)    | 
 
@@ -143,5 +143,6 @@ none
 
 
 ## Version 2.2.0 Release Notes
-* For future release
+* Addition of other Receive() methods   
+* Move to Network.readAPI in order to align with other queuing APIs (JMS, IBM MQ, ...)   It will require 8.3.25 or above   
 
