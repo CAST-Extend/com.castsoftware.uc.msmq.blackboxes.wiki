@@ -25,6 +25,7 @@ This extension provides a blackbox file defining additional `input methods` for 
 <a name="situation"></a>
 # In what situation should you install this extension?    
 * When your .NET application uses MSQM to acquire data (receive messages), and you want to enable User input check Data flow analyzer with accurate results, especially considering data comming from MSMQ queues as tainted input.       
+Since AIP 8.3.XX
 
 How can one notice such a configuration is required ?     
 * When the architecture review revealed that the application acquire data from an MSMQ queue.    
@@ -131,7 +132,12 @@ none
 <a name="Limitations"></a>
 # Limitations and potential enhancements
 
-- define more methods (if other data acquisition methods exist in the assembly System.Messaging.dll)
+- define more methods like ReceiveByCorrelationId(), ReceiveById(), ReceiveByLookupId(), each having several signatures   DONE in 2.3.0   
+- define more methods like GetAllMessages(), Peek(), PeekByCorrelationId(), PeekById(), PeekByLookupId(),...   
+- Manage the asynchronous receive pattern (to be performed by R&D, with implicit blackbox):   
+     - ReceiveCompletedEventHandler
+     - BeginReceive   
+     - ...
 
 <a name="RNs"></a>
 ## Release Notes
@@ -141,8 +147,9 @@ none
 *  Define Receive() as input method for training exercise purpose, for sample application found at [MSMQ Sample apps](https://github.com/vishivish18/MSMQ).    
 * It can be used in production, provided Receive() is the method used to acquire data from MSMQ.    
 
-
 ## Version 2.2.0 Release Notes
 * Addition of other Receive() methods   
 * Move to Network.readAPI in order to align with other queuing APIs (JMS, IBM MQ, ...)   It will require 8.3.25 or above   
 
+## Version 2.3.0 Release Notes
+* Addition of other methods: ReceiveByCorrelationId(), ReceiveById(), ReceiveByLookupId()  
