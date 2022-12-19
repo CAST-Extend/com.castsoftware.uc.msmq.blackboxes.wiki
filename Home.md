@@ -41,7 +41,7 @@ How can one notice such a configuration is required ?
 
 | Library name             | class package name                        | promoted in AIP since V. |
 | -------------------------|:----------------------------------------- |:------------------------ |
-| MSMQ                     | System.Messaging.MessageQueue             | not yet                  |
+| MSMQ                     | System.Messaging.MessageQueue             | **8.3.43**               |
 
 
 **Upside** (not yet implemented)
